@@ -14,7 +14,7 @@ namespace GymManagement.Api.Controllers
 
         public AdminController(ISender mediator)
         {
-            _mediator = mediator;
+            _mediator = mediator;?
         }
 
         [HttpPost]
