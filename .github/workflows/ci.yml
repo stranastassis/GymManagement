@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    name: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET Core
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 7
+
+      - name: Build with dotnet
+        run: dotnet build --configuration Release
+
+      - name: publish
+        run: dotnet publish src/GymManagement.Api/GymManagement.Api.csproj --configuration Release -o artifacts
+
+      - uses: actions/upload-artifact@v7
+        with:
+            name: dometrain-artifact
+            path: artifacts
